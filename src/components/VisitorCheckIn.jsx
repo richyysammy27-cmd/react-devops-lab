@@ -6,14 +6,18 @@ export default function VisitorCheckIn({
   visitor,
   onVisitorConfirmed,
   onOpenAdminLogin,
+  onStageChange,
   replayKey,
   onReplay,
 }) {
-  // stages: "banner" | "revealing" | "confirmed"
   const [stage, setStage] = useState(visitor ? "confirmed" : "banner");
   const [nameInput, setNameInput] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+
+  useEffect(() => {
+    onStageChange?.(stage);
+  }, [stage, onStageChange]);
 
   useEffect(() => {
     if (replayKey > 0 && visitor) {
@@ -48,7 +52,6 @@ export default function VisitorCheckIn({
         throw new Error(postData.error || "Could not save check-in.");
       }
 
-      // GET back from backend to confirm persistence
       const getRes = await fetch(`${apiUrl}/visitors`);
       const getData = await getRes.json();
       if (!getRes.ok) {
@@ -116,9 +119,11 @@ export default function VisitorCheckIn({
   if (stage === "revealing" && visitor) {
     return (
       <div className="visitor-stage reveal-stage">
-        <p className="reveal-eyebrow">WELCOME TO THE LAB</p>
-        <div className="animated-name" aria-live="polite">
-          {visitor.name}
+        <div className="reveal-scrim">
+          <p className="reveal-eyebrow">WELCOME TO THE LAB</p>
+          <div className="animated-name" aria-live="polite">
+            {visitor.name}
+          </div>
         </div>
       </div>
     );
@@ -141,15 +146,16 @@ export default function VisitorCheckIn({
           >
             Replay Animation
           </button>
-          <button
-            type="button"
-            className="subtle-action-btn admin-subtle"
-            onClick={onOpenAdminLogin}
-          >
-            Admin Login
-          </button>
         </div>
       </div>
+
+      <button
+        type="button"
+        className="subtle-admin-trigger corner-trigger"
+        onClick={onOpenAdminLogin}
+      >
+        Admin
+      </button>
     </div>
   );
 }

@@ -12,6 +12,7 @@ const TOKEN_STORAGE_KEY = "lab_admin_token";
 
 export default function App() {
   const [visitor, setVisitor] = useState(null);
+  const [stage, setStage] = useState("banner");
   const [replayKey, setReplayKey] = useState(0);
   const [showAdminLogin, setShowAdminLogin] = useState(false);
   const [adminToken, setAdminToken] = useState(
@@ -37,10 +38,11 @@ export default function App() {
   };
 
   const isAdminUnlocked = Boolean(adminToken) && viewAdminDash;
+  const canvasIntensity = stage === "revealing" ? 0.25 : visitor ? 0.45 : 0.68;
 
   return (
     <main className="app-root">
-      {!isAdminUnlocked && <KaleidoscopeCanvas intensity={visitor ? 0.75 : 1} />}
+      {!isAdminUnlocked && <KaleidoscopeCanvas intensity={canvasIntensity} />}
 
       {isAdminUnlocked ? (
         <AdminDashboard
@@ -54,6 +56,7 @@ export default function App() {
           apiUrl={API_URL}
           visitor={visitor}
           onVisitorConfirmed={setVisitor}
+          onStageChange={setStage}
           onOpenAdminLogin={() => {
             if (adminToken) {
               setViewAdminDash(true);
