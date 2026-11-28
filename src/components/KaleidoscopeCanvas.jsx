@@ -9,7 +9,7 @@ const COOL_PALETTE = [
   [20, 184, 166],  // teal
 ];
 
-export default function KaleidoscopeCanvas({ intensity = 1 }) {
+export default function KaleidoscopeCanvas({ intensity = 0.72 }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -39,11 +39,11 @@ export default function KaleidoscopeCanvas({ intensity = 1 }) {
     const segments = 10;
     const sliceAngle = (Math.PI * 2) / segments;
     const orbs = [
-      { distRatio: 0.14, radiusRatio: 0.12, speed: 0.55, phase: 0.0, colorIdx: 0 },
-      { distRatio: 0.24, radiusRatio: 0.15, speed: -0.38, phase: 1.3, colorIdx: 1 },
-      { distRatio: 0.34, radiusRatio: 0.18, speed: 0.27, phase: 2.6, colorIdx: 2 },
-      { distRatio: 0.19, radiusRatio: 0.11, speed: -0.68, phase: 4.1, colorIdx: 3 },
-      { distRatio: 0.29, radiusRatio: 0.13, speed: 0.42, phase: 5.2, colorIdx: 4 },
+      { distRatio: 0.16, radiusRatio: 0.1, speed: 0.55, phase: 0.0, colorIdx: 0 },
+      { distRatio: 0.25, radiusRatio: 0.13, speed: -0.38, phase: 1.3, colorIdx: 1 },
+      { distRatio: 0.35, radiusRatio: 0.16, speed: 0.27, phase: 2.6, colorIdx: 2 },
+      { distRatio: 0.21, radiusRatio: 0.09, speed: -0.68, phase: 4.1, colorIdx: 3 },
+      { distRatio: 0.3, radiusRatio: 0.11, speed: 0.42, phase: 5.2, colorIdx: 4 },
     ];
 
     const render = (now) => {
@@ -53,12 +53,12 @@ export default function KaleidoscopeCanvas({ intensity = 1 }) {
       const baseScale = Math.min(width, height);
 
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "rgba(4, 10, 22, 0.24)";
+      ctx.fillStyle = "rgba(4, 10, 22, 0.28)";
       ctx.fillRect(0, 0, width, height);
 
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.rotate(elapsed * 0.09);
+      ctx.rotate(elapsed * 0.08);
 
       ctx.globalCompositeOperation = "lighter";
 
@@ -69,10 +69,14 @@ export default function KaleidoscopeCanvas({ intensity = 1 }) {
           ctx.scale(1, -1);
         }
 
-        // Subtle radial light ray per mirror wedge
-        const rayGrad = ctx.createLinearGradient(0, 0, baseScale * 0.55, Math.tan(sliceAngle * 0.5) * baseScale * 0.55);
-        rayGrad.addColorStop(0, `rgba(56, 189, 248, ${0.08 * intensity})`);
-        rayGrad.addColorStop(0.6, `rgba(37, 99, 235, ${0.04 * intensity})`);
+        const rayGrad = ctx.createLinearGradient(
+          0,
+          0,
+          baseScale * 0.55,
+          Math.tan(sliceAngle * 0.5) * baseScale * 0.55
+        );
+        rayGrad.addColorStop(0, `rgba(56, 189, 248, ${0.045 * intensity})`);
+        rayGrad.addColorStop(0.6, `rgba(37, 99, 235, ${0.025 * intensity})`);
         rayGrad.addColorStop(1, "rgba(15, 23, 42, 0)");
         ctx.fillStyle = rayGrad;
         ctx.beginPath();
@@ -85,20 +89,20 @@ export default function KaleidoscopeCanvas({ intensity = 1 }) {
         ctx.closePath();
         ctx.fill();
 
-        // Glowing cool orbs inside each mirrored wedge
         for (const orb of orbs) {
-          const pulse = 0.85 + 0.15 * Math.sin(elapsed * 1.6 + orb.phase);
+          const pulse = 0.88 + 0.12 * Math.sin(elapsed * 1.5 + orb.phase);
           const angle = elapsed * orb.speed + orb.phase;
-          const dist = orb.distRatio * baseScale * (0.92 + 0.08 * Math.cos(elapsed * 0.9 + orb.phase));
+          const dist =
+            orb.distRatio * baseScale * (0.92 + 0.08 * Math.cos(elapsed * 0.9 + orb.phase));
           const ox = Math.cos(angle) * dist;
           const oy = Math.sin(angle) * dist * 0.65;
-          const r = Math.max(18, orb.radiusRatio * baseScale * pulse);
+          const r = Math.max(16, orb.radiusRatio * baseScale * pulse);
           const [cr, cg, cb] = COOL_PALETTE[orb.colorIdx];
 
           const grad = ctx.createRadialGradient(ox, oy, 1, ox, oy, r);
-          grad.addColorStop(0, `rgba(224, 242, 254, ${0.52 * intensity})`);
-          grad.addColorStop(0.28, `rgba(${cr}, ${cg}, ${cb}, ${0.38 * intensity})`);
-          grad.addColorStop(0.7, `rgba(${cr}, ${cg}, ${cb}, ${0.12 * intensity})`);
+          grad.addColorStop(0, `rgba(186, 230, 253, ${0.28 * intensity})`);
+          grad.addColorStop(0.32, `rgba(${cr}, ${cg}, ${cb}, ${0.24 * intensity})`);
+          grad.addColorStop(0.72, `rgba(${cr}, ${cg}, ${cb}, ${0.08 * intensity})`);
           grad.addColorStop(1, `rgba(${cr}, ${cg}, ${cb}, 0)`);
 
           ctx.fillStyle = grad;
