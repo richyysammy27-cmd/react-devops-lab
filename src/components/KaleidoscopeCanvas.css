@@ -1,0 +1,10 @@
+.kaleidoscope-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  display: block;
+  background: radial-gradient(circle at center, #091933 0%, #050b18 65%, #02050c 100%);
+  z-index: 0;
+  pointer-events: none;
+}
