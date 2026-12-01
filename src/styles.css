@@ -117,19 +117,24 @@ pre,
 
 .intro-banner {
   position: relative;
-  z-index: 10;
+  z-index: 20;
   margin: auto;
   text-align: center;
-  padding: 24px 20px;
+  padding: 24px 30px;
+  border-radius: 20px;
+  background: rgba(6, 9, 19, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
   animation: introFade 2.2s ease both;
 }
 
 .intro-title {
   margin: 0;
-  font-size: clamp(2rem, 6vw, 3.2rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  background: linear-gradient(120deg, #f8fafc, #7dd3fc, #c4b5fd);
+  font-size: clamp(2rem, 6vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: linear-gradient(120deg, #ffffff, #7dd3fc, #c4b5fd);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -137,7 +142,8 @@ pre,
 .intro-sub {
   margin-top: 8px;
   font-size: 14px;
-  color: var(--text-secondary);
+  font-weight: 500;
+  color: #cbd5e1;
 }
 
 @keyframes introFade {
