@@ -1,30 +1,20 @@
-import { useEffect, useRef } from "react";
-import "./KaleidoscopeCanvas.css";
+import React, { useEffect, useRef } from 'react';
 
-const COOL_PALETTE = [
-  [34, 211, 238],  // cyan
-  [56, 189, 248],  // ice sky blue
-  [37, 99, 235],   // cobalt
-  [99, 102, 241],  // cool indigo
-  [20, 184, 166],  // teal
-];
-
-export default function KaleidoscopeCanvas({ intensity = 0.72 }) {
+export default function KaleidoscopeCanvas({ dimmed = false }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationFrameId;
+    let animId;
     let width = 0;
     let height = 0;
-    let dpr = 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
@@ -33,98 +23,72 @@ export default function KaleidoscopeCanvas({ intensity = 0.72 }) {
     };
 
     resize();
-    window.addEventListener("resize", resize);
+    window.addEventListener('resize', resize);
 
-    const startTime = performance.now();
-    const segments = 10;
-    const sliceAngle = (Math.PI * 2) / segments;
-    const orbs = [
-      { distRatio: 0.16, radiusRatio: 0.1, speed: 0.55, phase: 0.0, colorIdx: 0 },
-      { distRatio: 0.25, radiusRatio: 0.13, speed: -0.38, phase: 1.3, colorIdx: 1 },
-      { distRatio: 0.35, radiusRatio: 0.16, speed: 0.27, phase: 2.6, colorIdx: 2 },
-      { distRatio: 0.21, radiusRatio: 0.09, speed: -0.68, phase: 4.1, colorIdx: 3 },
-      { distRatio: 0.3, radiusRatio: 0.11, speed: 0.42, phase: 5.2, colorIdx: 4 },
-    ];
+    const slices = 10;
+    const rings = 6;
+    const start = performance.now();
 
     const render = (now) => {
-      const elapsed = (now - startTime) / 1000;
+      const t = (now - start) * 0.00055;
+      ctx.fillStyle = 'rgba(6, 9, 19, 0.22)';
+      ctx.fillRect(0, 0, width, height);
+
       const cx = width * 0.5;
       const cy = height * 0.5;
-      const baseScale = Math.min(width, height);
-
-      ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "rgba(4, 10, 22, 0.28)";
-      ctx.fillRect(0, 0, width, height);
+      const maxRadius = Math.hypot(cx, cy) * 0.95;
+      const stepAngle = (Math.PI * 2) / slices;
 
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.rotate(elapsed * 0.08);
 
-      ctx.globalCompositeOperation = "lighter";
-
-      for (let i = 0; i < segments; i++) {
+      for (let i = 0; i < slices; i++) {
         ctx.save();
-        ctx.rotate(i * sliceAngle);
+        ctx.rotate(i * stepAngle + t * 0.35);
         if (i % 2 === 1) {
           ctx.scale(1, -1);
         }
 
-        const rayGrad = ctx.createLinearGradient(
-          0,
-          0,
-          baseScale * 0.55,
-          Math.tan(sliceAngle * 0.5) * baseScale * 0.55
-        );
-        rayGrad.addColorStop(0, `rgba(56, 189, 248, ${0.045 * intensity})`);
-        rayGrad.addColorStop(0.6, `rgba(37, 99, 235, ${0.025 * intensity})`);
-        rayGrad.addColorStop(1, "rgba(15, 23, 42, 0)");
-        ctx.fillStyle = rayGrad;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(baseScale * 0.58, 0);
-        ctx.lineTo(
-          baseScale * 0.58 * Math.cos(sliceAngle),
-          baseScale * 0.58 * Math.sin(sliceAngle)
-        );
-        ctx.closePath();
-        ctx.fill();
+        for (let r = 1; r <= rings; r++) {
+          const frac = r / rings;
+          const radius = frac * maxRadius * (0.78 + 0.14 * Math.sin(t * 2.1 + r));
+          const angle = t * (0.9 + r * 0.15) + r * 0.4;
+          const px = Math.cos(angle) * radius * 0.65;
+          const py = Math.sin(angle) * radius * 0.35;
+          const hue = (195 + r * 24 + t * 45) % 360;
 
-        for (const orb of orbs) {
-          const pulse = 0.88 + 0.12 * Math.sin(elapsed * 1.5 + orb.phase);
-          const angle = elapsed * orb.speed + orb.phase;
-          const dist =
-            orb.distRatio * baseScale * (0.92 + 0.08 * Math.cos(elapsed * 0.9 + orb.phase));
-          const ox = Math.cos(angle) * dist;
-          const oy = Math.sin(angle) * dist * 0.65;
-          const r = Math.max(16, orb.radiusRatio * baseScale * pulse);
-          const [cr, cg, cb] = COOL_PALETTE[orb.colorIdx];
-
-          const grad = ctx.createRadialGradient(ox, oy, 1, ox, oy, r);
-          grad.addColorStop(0, `rgba(186, 230, 253, ${0.28 * intensity})`);
-          grad.addColorStop(0.32, `rgba(${cr}, ${cg}, ${cb}, ${0.24 * intensity})`);
-          grad.addColorStop(0.72, `rgba(${cr}, ${cg}, ${cb}, ${0.08 * intensity})`);
-          grad.addColorStop(1, `rgba(${cr}, ${cg}, ${cb}, 0)`);
-
-          ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.arc(ox, oy, r, 0, Math.PI * 2);
+          ctx.arc(px, py, 6 + r * 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(${hue}, 82%, 62%, 0.18)`;
           ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(px, py);
+          ctx.strokeStyle = `hsla(${(hue + 40) % 360}, 90%, 68%, 0.14)`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
         }
 
         ctx.restore();
       }
 
       ctx.restore();
-      animationFrameId = requestAnimationFrame(render);
+      animId = requestAnimationFrame(render);
     };
 
-    animationFrameId = requestAnimationFrame(render);
-
+    animId = requestAnimationFrame(render);
     return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener("resize", resize);
+      cancelAnimationFrame(animId);
+      window.removeEventListener('resize', resize);
     };
-  }, [intensity]);
+  }, []);
 
-  return <canvas ref={canvasRef} className="kaleidoscope-canvas" aria-hidden="true" />;
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className={`kaleidoscope-backdrop ${dimmed ? 'dimmed' : ''}`}
+    />
+  );
 }
