@@ -147,7 +147,7 @@ export default function Mainpage({ apiBase, user, onSignOut, onOpenAdmin }) {
               <span className="hero-eyebrow">Command Hub &bull; Session Active</span>
               <h1 className="hero-title">Welcome to Leo&apos;s Lab, {displayName}</h1>
               <p className="hero-desc">
-                Your star is lit. Explore interactive orbital physics and live sky telemetry, uncover verified facts and pivotal dates, inspect downloadable canvas animations, or dive into ten major chapters of world history.
+                Explore interactive orbital physics and live sky telemetry, uncover verified facts and pivotal dates, inspect downloadable canvas animations, or dive into ten major chapters of world history.
               </p>
               <div className="hero-cta-row">
                 <button type="button" className="btn-primary" style={{ flex: '0 0 auto' }} onClick={() => setActiveTab('explore')}>
