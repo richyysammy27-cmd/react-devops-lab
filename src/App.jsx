@@ -379,7 +379,7 @@ export default function App() {
 
                 <div className="btn-row">
                   <button type="submit" className="btn-primary" disabled={validateLoading}>
-                    {validateLoading ? 'Validating...' : 'Validate & Enter Lab'}
+                    {validateLoading ? 'Validating...' : 'Validate'}
                   </button>
                 </div>
               </form>
