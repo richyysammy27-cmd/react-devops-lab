@@ -440,7 +440,7 @@ export default function App() {
 
                 <div className="btn-row">
                   <button type="submit" className="btn-primary" disabled={loginLoading}>
-                    {loginLoading ? 'Verifying...' : 'Ignite & Enter'}
+                    {loginLoading ? 'Verifying...' : 'Enter'}
                   </button>
                 </div>
               </form>
