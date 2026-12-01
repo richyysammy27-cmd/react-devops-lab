@@ -236,8 +236,8 @@ export default function App() {
 
       {showIntro && !adminOpen && (
         <div className="intro-banner">
-          <h1 className="intro-title">Entering Leo&apos;s Lab</h1>
-          <p className="intro-sub">Interactive science, astronomy, code animations &amp; world history</p>
+          <h1 className="intro-title">WELCOME</h1>
+          <p className="intro-sub">Enjoy your visit</p>
         </div>
       )}
 
@@ -254,7 +254,7 @@ export default function App() {
             <div className="auth-stage">
               <div className="auth-card">
                 <p className="auth-copy" style={{ margin: 0 }}>
-                  Loading Leo&apos;s Lab workspace...
+                  Loading...
                 </p>
               </div>
             </div>
@@ -280,7 +280,7 @@ export default function App() {
               </div>
               <h2 className="auth-heading">Visitor Check-In</h2>
               <p className="auth-copy">
-                Sign your name into the lab log first, then complete quick validation on the next step.
+                Please input your name.
               </p>
 
               <form onSubmit={handleCheckinSubmit}>
@@ -416,7 +416,7 @@ export default function App() {
               </div>
               <h2 className="auth-heading">Welcome Back {savedUser.name}</h2>
               <p className="auth-copy">
-                Enter your password to ignite your star and jump back into Leo&apos;s Lab.
+                Enter your password to log back in.
               </p>
 
               <form onSubmit={handleReturningLogin}>
