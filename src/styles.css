@@ -527,3 +527,9 @@ table.lab-table th {
   flex-wrap: wrap;
   margin-bottom: 10px;
 }
+
+.lab-header {
+  position: relative;
+  top: auto;
+  z-index: 25;
+}
