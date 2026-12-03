@@ -72,7 +72,7 @@ const LEGAL_PAGES = {
   contact: {
     title: 'Contact',
     paragraphs: [
-      'Have feedback, a historical topic suggestion, or an animation idea for Leo\'s Lab? Reach out directly through the project repository or ask the lab host to share your note.',
+      'Have feedback, a historical topic suggestion, or an animation idea for Leo\'s Lab? Reach out directly through the project repository or contact us via Whatsapp on 07035778820.',
     ],
   },
 };
