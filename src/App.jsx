@@ -115,6 +115,7 @@ export default function App() {
       setTimeout(() => {
         setStage('validate');
       }, 1400);
+      return;
     } catch {
       setCheckinError('Unable to reach server. Please try again');
     } finally {
