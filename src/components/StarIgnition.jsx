@@ -177,7 +177,6 @@ export default function StarIgnition({ visitorName = 'Explorer', onComplete }) {
     <div className="ignition-stage" role="status" aria-live="polite">
       <canvas ref={canvasRef} className="ignition-canvas" />
       <div className="ignition-caption">
-        <div className="ignition-label">Igniting star for {visitorName}...</div>
         <div className="ignition-sub">Calibrating your lab access</div>
       </div>
     </div>
