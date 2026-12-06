@@ -533,3 +533,113 @@ table.lab-table th {
   top: auto;
   z-index: 25;
 }
+
+/* Name Reveal Animation & Star Ignition */
+.name-reveal-stage {
+  position: relative;
+  z-index: 22;
+  margin: auto;
+  text-align: center;
+  padding: 28px 32px;
+  border-radius: 22px;
+  background: rgba(6, 10, 22, 0.84);
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  animation: namePopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.name-reveal-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+  margin-bottom: 8px;
+}
+
+.name-reveal-value {
+  margin: 0;
+  font-size: clamp(1.9rem, 6vw, 3rem);
+  font-weight: 800;
+  background: linear-gradient(120deg, #ffffff, #fde047, #7dd3fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: nameGlowPulse 1.6s ease-in-out infinite alternate;
+}
+
+.ignition-stage {
+  position: relative;
+  z-index: 22;
+  width: 100%;
+  max-width: 520px;
+  height: 380px;
+  margin: auto;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  background: rgba(5, 8, 18, 0.9);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+
+.ignition-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ignition-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  text-align: center;
+  pointer-events: none;
+  padding: 0 16px;
+}
+
+.ignition-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fef08a;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+.ignition-sub {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.intro-banner {
+  position: relative;
+  z-index: 22;
+  margin: auto;
+  text-align: center;
+  padding: 24px 30px;
+  border-radius: 20px;
+  background: rgba(6, 10, 22, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+@keyframes namePopIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nameGlowPulse {
+  from {
+    filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.25));
+  }
+  to {
+    filter: drop-shadow(0 0 18px rgba(253, 224, 71, 0.45));
+  }
+}
