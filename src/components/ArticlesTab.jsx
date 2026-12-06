@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { ARTICLES } from '../data/articlesData';
 
 const ERAS = ['All', 'Ancient World', 'Medieval History', 'Early Modern History', 'Modern Global History'];
@@ -7,6 +7,7 @@ export default function ArticlesTab() {
   const [selectedEra, setSelectedEra] = useState('All');
   const [search, setSearch] = useState('');
   const [activeArticle, setActiveArticle] = useState(null);
+  const topRef = useRef(null);
 
   const visibleArticles = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -23,8 +24,69 @@ export default function ArticlesTab() {
     });
   }, [selectedEra, search]);
 
+  const openArticleAtTop = (art) => {
+    setActiveArticle(art);
+    requestAnimationFrame(() => {
+      topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  };
+
   return (
-    <section className="panel-card">
+    <section className="panel-card" ref={topRef}>
+      {activeArticle && (
+        <article
+          className="panel-card"
+          style={{
+            marginBottom: 18,
+            background: 'linear-gradient(145deg, rgba(15, 25, 52, 0.96), rgba(24, 20, 56, 0.94))',
+            borderColor: 'var(--accent-cyan)',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <span className="module-tag">{activeArticle.era}</span>
+            <button
+              type="button"
+              className="btn-secondary"
+              style={{ padding: '7px 14px', fontSize: 13 }}
+              onClick={() => setActiveArticle(null)}
+            >
+              Close Article
+            </button>
+          </div>
+
+          <h2 style={{ margin: '12px 0 4px', fontSize: '1.4rem' }}>{activeArticle.title}</h2>
+          <div className="mono" style={{ fontSize: 12.5, color: 'var(--accent-gold)', marginBottom: 14 }}>
+            {activeArticle.period} • {activeArticle.readTime}
+          </div>
+
+          {activeArticle.sections.map((para, idx) => (
+            <p key={idx} style={{ margin: '0 0 12px', color: 'var(--text-secondary)', lineHeight: 1.65, fontSize: 14.5 }}>
+              {para}
+            </p>
+          ))}
+
+          <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 12, fontSize: 13.5 }}>
+            <a
+              href={activeArticle.wikipediaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--accent-cyan)', fontWeight: 600, textDecoration: 'none' }}
+            >
+              Wikipedia ↗
+            </a>
+            <a
+              href={activeArticle.britannicaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: '#c4b5fd', fontWeight: 600, textDecoration: 'none' }}
+            >
+              Britannica ↗
+            </a>
+          </div>
+        </article>
+      )}
+
       <div
         style={{
           display: 'flex',
@@ -40,7 +102,7 @@ export default function ArticlesTab() {
             World History Articles ({ARTICLES.length})
           </h2>
           <p style={{ margin: '4px 0 0', fontSize: 13.5, color: 'var(--text-secondary)' }}>
-            Read concise essays and jump straight to Wikipedia or Britannica references.
+            Select any article to open it right at the top, or jump to Wikipedia and Britannica.
           </p>
         </div>
 
@@ -92,7 +154,7 @@ export default function ArticlesTab() {
                 type="button"
                 className="btn-secondary"
                 style={{ width: '100%', padding: '9px 12px', fontSize: 13.5 }}
-                onClick={() => setActiveArticle(art)}
+                onClick={() => openArticleAtTop(art)}
               >
                 Read Full Article
               </button>
@@ -104,7 +166,7 @@ export default function ArticlesTab() {
                   rel="noopener noreferrer"
                   style={{ color: 'var(--accent-cyan)', textDecoration: 'none', fontWeight: 600 }}
                 >
-                  Wikipedia &nearr;
+                  Wikipedia ↗
                 </a>
                 <a
                   href={art.britannicaUrl}
@@ -112,65 +174,13 @@ export default function ArticlesTab() {
                   rel="noopener noreferrer"
                   style={{ color: '#c4b5fd', textDecoration: 'none', fontWeight: 600 }}
                 >
-                  Britannica &nearr;
+                  Britannica ↗
                 </a>
               </div>
             </div>
           </article>
         ))}
       </div>
-
-      {activeArticle && (
-        <div
-          className="modal-backdrop"
-          onClick={() => setActiveArticle(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="article-reader-title"
-        >
-          <div className="modal-card" style={{ maxWidth: 680 }} onClick={(e) => e.stopPropagation()}>
-            <span className="module-tag">{activeArticle.era}</span>
-            <h3 id="article-reader-title" style={{ marginTop: 10 }}>
-              {activeArticle.title}
-            </h3>
-            <div className="mono" style={{ fontSize: 12.5, color: 'var(--accent-gold)', marginBottom: 14 }}>
-              {activeArticle.period} &bull; {activeArticle.readTime}
-            </div>
-
-            {activeArticle.sections.map((para, idx) => (
-              <p key={idx}>{para}</p>
-            ))}
-
-            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', margin: '14px 0 18px', fontSize: 13.5 }}>
-              <a
-                href={activeArticle.wikipediaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}
-              >
-                Read on Wikipedia &nearr;
-              </a>
-              <a
-                href={activeArticle.britannicaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: '#c4b5fd', fontWeight: 600 }}
-              >
-                Read on Britannica &nearr;
-              </a>
-            </div>
-
-            <button
-              type="button"
-              className="btn-primary"
-              style={{ width: 'auto' }}
-              onClick={() => setActiveArticle(null)}
-            >
-              Close Reader
-            </button>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
