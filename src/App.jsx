@@ -111,9 +111,12 @@ export default function App() {
         return;
       }
       setVisitorRecord(data.visitor || { name: trimmed });
-      setStage('validate');
+      setStage('name-anim');
+      setTimeout(() => {
+        setStage('validate');
+      }, 1400);
     } catch {
-      setCheckinError('Unable to reach server. If it was asleep, please try again.');
+      setCheckinError('Unable to reach server. Please try again');
     } finally {
       setCheckinLoading(false);
     }
@@ -311,6 +314,13 @@ export default function App() {
               </form>
             </div>
           )}
+
+        {stage === 'name_anim' && (
+  <div className="name-reveal-stage" role="status" aria-live="polite">
+    <div className="name-reveal-kicker">Welcome to the Lab</div>
+    <h2 className="name-reveal-value">{visitorRecord?.name || 'Explorer'}</h2>
+  </div>
+)}
 
           {stage === 'validate' && (
             <div className="auth-card">
